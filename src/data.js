@@ -57,6 +57,16 @@ export const projects = [
     features: ['Wallet dashboard with demo balances and ledger activity', 'Offline mode with a browser-local payment queue', 'Mesh devices and transaction activity views', 'Live demo presents queued payments as pending until backend verification'],
     url: 'https://upi-offline-mesh-demo-s2ar.onrender.com/',
   },
+  {
+    id: 'hirewave',
+    number: '04',
+    category: 'FULL-STACK RECRUITMENT PLATFORM',
+    title: 'HireWave',
+    description: 'A full-stack recruitment platform with distinct Applicant, Recruiter, and Admin workflows for managing job discovery, applications, resumes, and hiring operations.',
+    stack: ['React 19', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'GridFS'],
+    features: ['Role-based Applicant, Recruiter, and Admin workflows', 'JWT authentication and protected REST API routes', 'Job posting, filtered search, applications, and status tracking', 'Validated resume uploads stored in MongoDB GridFS', 'Recruiters can access applicants for their own jobs', 'Admin dashboard for platform metrics, users, jobs, and applications'],
+    url: 'https://recruitment-management-client-ao01.onrender.com/',
+  },
 ];
 
 export const education = [

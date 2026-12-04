@@ -61,7 +61,7 @@ function Hero({ roleIndex }) {
         <p className="hero-intro">I build thoughtful full-stack applications and love turning hard problems into useful software. Currently studying Computer Science Engineering at Chandigarh University and looking for an opportunity to grow as an engineer.</p>
         <div className="hero-actions"><a className="button button-primary" href={`mailto:${profile.email}`}>Hire me <Arrow diagonal /></a><a className="button button-outline" href="/assets/Shitanshu_Shekhar_Resume.pdf" download="Shitanshu_Shekhar_Resume.pdf">Download resume <span className="download-icon">↓</span></a></div>
         <div className="hero-socials"><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.leetcode} target="_blank" rel="noreferrer">LeetCode ↗</a></div>
-        <div className="hero-metrics"><div><b>400<span>+</span></b><small>PROBLEMS SOLVED</small></div><div><b>03</b><small>LIVE PROJECTS</small></div><div><b>8.32</b><small>CGPA</small></div></div>
+        <div className="hero-metrics"><div><b>600<span>+</span></b><small>PROBLEMS SOLVED</small></div><div><b>{String(projects.length).padStart(2, '0')}</b><small>LIVE PROJECTS</small></div><div><b>8.32</b><small>CGPA</small></div></div>
       </div>
       <ProfilePortrait />
       <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
@@ -109,7 +109,7 @@ function About() {
     <section id="about" className="about section-wrap section-pad">
       <SectionTitle number="01" label="A LITTLE ABOUT ME" title="Curiosity," accent="meet craft." />
       <div className="about-copy reveal"><p className="lead">I’m a Computer Science Engineering student at Chandigarh University with a strong foundation in Java, data structures and algorithms, and full-stack development.</p><p>I like taking an idea from a rough sketch to a useful product. My projects have let me explore authentication, APIs, analytics, and the decisions that make an interface feel intuitive. Outside of building, I’m usually working through a coding problem or strengthening my core CS fundamentals.</p><p className="location-line"><span>⌖</span> ARA, BIHAR, INDIA <i>/</i> OPEN TO SOFTWARE ENGINEERING INTERNSHIPS</p>
-        <div className="stats-grid"><AnimatedStat value={400} suffix="+" label={<>problems solved<br />on LeetCode</>} /><AnimatedStat value={3} label={<>live applications<br />built and deployed</>} /><AnimatedStat value={8.32} decimals={2} label={<>CGPA<br />Chandigarh University</>} /></div>
+        <div className="stats-grid"><AnimatedStat value={600} suffix="+" label={<>problems solved<br />on LeetCode</>} /><AnimatedStat value={projects.length} label={<>live applications<br />built and deployed</>} /><AnimatedStat value={8.32} decimals={2} label={<>CGPA<br />Chandigarh University</>} /></div>
       </div>
     </section>
   );
@@ -158,7 +158,7 @@ function Journey() {
 
 function Profiles() {
   const links = [
-    { icon: '⌁', title: 'LeetCode', note: '400+ problems solved', url: profile.leetcode },
+    { icon: '⌁', title: 'LeetCode', note: '600+ problems solved', url: profile.leetcode },
     { icon: '⌘', title: 'GitHub', note: 'Projects & code', url: profile.github },
     { icon: 'in', title: 'LinkedIn', note: 'Let’s connect', url: profile.linkedin },
   ];
