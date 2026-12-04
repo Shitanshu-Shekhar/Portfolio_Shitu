@@ -39,12 +39,9 @@ function MeshPreview() {
 
 function HireWavePreview() {
   return (
-    <div className="preview preview-hirewave" aria-label="Illustration of HireWave's recruitment workspace" role="img">
-      <aside className="hirewave-nav"><b>hire<span>wave</span></b><span className="hirewave-selected">▦　Overview</span><span>⌕　Find talent</span><span>▤　My jobs</span><span>◷　Applications</span></aside>
-      <div className="hirewave-main"><header><div><small>RECRUITER WORKSPACE</small><b>Hiring, in focus.</b></div><span className="hirewave-avatar">HW</span></header>
-        <div className="hirewave-overview"><div><small>OPEN ROLES</small><b>Manage jobs</b></div><div><small>APPLICATIONS</small><b>Review candidates</b></div><div><small>WORKFLOW</small><b>Track progress</b></div></div>
-        <div className="hirewave-board"><div className="hirewave-board-head"><b>Application pipeline</b><span>Applicant status</span></div><div className="hirewave-lanes"><span>Applied<i /></span><span>In review<i /></span><span>Interview<i /></span><span>Decision<i /></span></div><div className="hirewave-job"><i /><span><b>Job posting</b><small>Candidate applications</small></span><em>View role ↗</em></div><div className="hirewave-job"><i /><span><b>Resume review</b><small>Validated file storage</small></span><em>View role ↗</em></div></div>
-      </div>
+    <div className="preview preview-hirewave">
+      <div className="hirewave-shot-frame"><img src="/assets/hirewave-preview.png" alt="HireWave recruitment platform homepage on mobile" loading="lazy" /></div>
+      <span className="hirewave-shot-label">LIVE PROJECT · MOBILE VIEW</span>
     </div>
   );
 }
