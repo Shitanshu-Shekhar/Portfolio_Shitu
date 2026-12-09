@@ -17,12 +17,12 @@ function CinemaPreview() {
 
 function CodePreview() {
   return (
-    <div className="preview preview-code" aria-label="Illustration of the Code2Hire preparation dashboard" role="img">
-      <aside className="code-preview-nav"><b>c<span>2</span>h</b><span className="nav-selected">▦　Overview</span><span>⌘　DSA tracker</span><span>◷　Roadmaps</span><span>⌁　Contests</span></aside>
-      <div className="code-preview-main"><header><div><small>YOUR PREPARATION, AT A GLANCE</small><b>Build your next step.</b></div><span className="avatar">SS</span></header>
-        <div className="metric-row"><div><small>DSA PROGRESS</small><b>Personal</b></div><div><small>QUESTION RECORDS</small><b>Trackable</b></div><div><small>ROADMAP</small><b>Yours to shape</b></div></div>
-        <div className="analytics-card"><div><b>Progress analytics</b><small>A clearer view of your practice</small></div><div className="analytics-graph"><span /><span /><span /><span /><span /><span /><span /></div><div className="graph-axis"><i>Explore</i><i>Reflect</i><i>Improve</i></div></div>
-        <div className="roadmap-strip"><span>✦</span><b>Personalized roadmap</b><i>Keep moving ↗</i></div>
+    <div className="preview preview-code" aria-label="Illustration of Code2Hire's AI-powered placement preparation workspace" role="img">
+      <aside className="code-preview-nav"><b>c<span>2</span>h</b><span className="nav-selected">▦　Overview</span><span>⌘　DSA tracker</span><span>▤　Company prep</span><span>✧　AI resume</span><span>◷　Mock interview</span></aside>
+      <div className="code-preview-main"><header><div><small>AI-POWERED PLACEMENT WORKSPACE</small><b>Prepare with clarity.</b></div><span className="avatar">AI</span></header>
+        <div className="metric-row"><div><small>DSA PRACTICE</small><b>90 problems</b></div><div><small>COMPANY TRACKS</small><b>8 tracks</b></div><div><small>AI FEEDBACK</small><b>Gemini</b></div></div>
+        <div className="analytics-card"><div><b>Real progress analytics</b><small>Personal practice, backed by your account</small></div><div className="analytics-graph"><span /><span /><span /><span /><span /><span /><span /></div><div className="graph-axis"><i>DSA</i><i>Resume</i><i>Interviews</i></div></div>
+        <div className="roadmap-strip"><span>✦</span><b>AI resume & mock interview</b><i>Review feedback ↗</i></div>
       </div>
     </div>
   );

@@ -40,12 +40,12 @@ export const projects = [
   {
     id: 'code2hire',
     number: '02',
-    category: 'PLACEMENT PREPARATION PLATFORM',
-    title: 'Code2Hire',
-    description: 'A placement preparation platform that helps students track DSA progress, record solved questions, explore coding contests, and follow personalized preparation roadmaps.',
-    stack: ['React.js', 'TypeScript', 'Express.js', 'SQLite', 'REST APIs'],
-    features: ['Student-specific progress tracking', 'Question-solving records', 'Interactive analytics dashboard', 'Personalized preparation roadmaps', 'Coding contest information'],
-    url: 'https://code2-hire-placement-preparation-pl.vercel.app/',
+    category: 'AI-POWERED PLACEMENT PLATFORM',
+    title: 'Code2Hire — AI Placement Prep',
+    description: 'An AI-powered placement preparation workspace that brings DSA practice, company checklists, resume feedback, mock interviews, and coding contest schedules together with private student progress tracking.',
+    stack: ['React.js', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Gemini AI', 'REST APIs'],
+    features: ['90 curated LeetCode problems across 15 DSA topics with search, company tags, notes, and solution links', 'Private JWT-secured student accounts and MongoDB-backed progress analytics', 'Eight company preparation tracks with interactive checklists', 'AI resume analysis with PDF text extraction, skill gap detection, and bullet-level suggestions', 'Interactive AI mock interviews across nine technical and behavioral categories with rubric feedback', 'Live contest calendar for LeetCode, Codeforces, and CodeChef'],
+    url: 'https://code2-hire-bn55.vercel.app/',
   },
   {
     id: 'meshpay',
