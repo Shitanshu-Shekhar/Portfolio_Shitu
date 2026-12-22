@@ -3,7 +3,7 @@ import ContactForm from './components/ContactForm.jsx';
 import ProjectDialog from './components/ProjectDialog.jsx';
 import ProjectPreview from './components/ProjectPreview.jsx';
 import Certifications from './components/Certifications.jsx';
-import { additionalCertifications, certifications, education, navItems, profile, projects, skills } from './data.js';
+import { certifications, education, navItems, profile, projects, skills } from './data.js';
 
 const roles = ['Java developer', 'MERN stack developer', 'problem solver'];
 
@@ -242,7 +242,7 @@ export default function App() {
         <Skills />
         <Projects onOpen={setSelectedProject} />
         <Journey />
-        <Certifications items={certifications} additional={additionalCertifications} />
+        <Certifications items={certifications} />
         <Profiles />
         <Contact />
       </main>

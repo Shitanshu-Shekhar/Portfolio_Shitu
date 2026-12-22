@@ -37,7 +37,7 @@ function CertificateDialog({ certificate, onClose }) {
   );
 }
 
-export default function Certifications({ items, additional = [] }) {
+export default function Certifications({ items }) {
   const [selected, setSelected] = useState(null);
   return (
     <section id="certifications" className="certifications section-wrap section-pad">
@@ -46,7 +46,6 @@ export default function Certifications({ items, additional = [] }) {
         <p className="heading-note">Continuous learning and professional development through industry-recognized certifications.</p>
       </div>
       <div className="certificate-grid">{items.map((certificate) => <CertificateCard key={certificate.image} certificate={certificate} onOpen={setSelected} />)}</div>
-      {additional.length > 0 && <div className="additional-certifications reveal"><p className="eyebrow">ADDITIONAL CREDENTIALS</p>{additional.map((item) => <p key={item.title}><strong>{item.title}</strong> <span>· {item.issuer}</span></p>)}</div>}
       <CertificateDialog certificate={selected} onClose={() => setSelected(null)} />
     </section>
   );

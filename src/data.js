@@ -78,13 +78,11 @@ export const education = [
 
 export const certifications = [
   { title: 'Introduction to Machine Learning', issuer: 'NPTEL · IIT Madras · SWAYAM', date: 'Course term · Jan–Apr 2026', image: '/assets/certificates/nptel-machine-learning.jpg' },
+  { title: 'Practice Java', issuer: 'CodeChef', date: 'Aug 18, 2026', image: '/assets/certificates/codechef-practice-java.jpeg' },
+  { title: 'GenAI Powered Data Analytics Job Simulation', issuer: 'Tata · Forage', date: 'Jun 25, 2026', image: '/assets/certificates/forage-genai-analytics.jpeg' },
   { title: 'Object-Oriented Programming and Functions', issuer: 'Packt · Coursera', date: 'Feb 22, 2026', image: '/assets/certificates/packt-oop.png' },
   { title: 'AI Foundations: Prompt Engineering with ChatGPT', issuer: 'Arizona State University · Coursera', date: 'Dec 24, 2025', image: '/assets/certificates/asu-prompt-engineering.jpg' },
   { title: 'Using Databases with Python', issuer: 'University of Michigan · Coursera', date: 'Oct 2, 2025', image: '/assets/certificates/michigan-python-databases.jpg' },
   { title: 'Python Data Analytics', issuer: 'Meta · Coursera', date: 'Sep 25, 2025', image: '/assets/certificates/meta-python-analytics.jpg' },
   { title: 'Python for Data Science & AI: Hands-On Development', issuer: 'IBM · Coursera', date: 'Sep 16, 2024', image: '/assets/certificates/ibm-python-ai.jpg' },
-];
-
-export const additionalCertifications = [
-  { title: 'GenAI Powered Data Analytics Job Simulation', issuer: 'Forage' },
 ];

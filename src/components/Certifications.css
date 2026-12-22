@@ -13,10 +13,6 @@
 .certificate-view { margin-top: auto; min-height: 36px; padding: 8px 12px; gap: 10px; }
 .certificate-view span { color: var(--orange); }
 .certificate-image-button:focus-visible, .certificate-view:focus-visible, .certificate-close:focus-visible { outline: 2px solid var(--orange); outline-offset: -3px; }
-.additional-certifications { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
-.additional-certifications .eyebrow { margin-bottom: 6px; }
-.additional-certifications p:last-child { margin: 0; color: var(--soft); font-size: 12px; }
-.additional-certifications span { color: var(--muted); }
 .certificate-dialog { width: min(1050px, calc(100% - 28px)); max-height: calc(100dvh - 28px); padding: 0; border: 1px solid #3a3c44; border-radius: 10px; background: var(--panel); color: var(--text); box-shadow: 0 24px 90px #000a; }
 .certificate-dialog::backdrop { background: #000b; backdrop-filter: blur(5px); }
 .certificate-dialog-content { padding: 20px; }
