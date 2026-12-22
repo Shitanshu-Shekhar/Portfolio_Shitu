@@ -15,6 +15,7 @@ export const navItems = [
   ['Portfolio', 'projects'],
   ['Journey', 'journey'],
   ['Certifications', 'certifications'],
+  ['Achievements', 'achievements'],
   ['Contact', 'contact'],
 ];
 
