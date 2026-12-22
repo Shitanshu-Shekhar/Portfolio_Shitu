@@ -14,16 +14,16 @@
 .achievement-image-card { position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--panel); color: var(--text); cursor: zoom-in; box-shadow: 0 8px 24px #0002; transition: opacity .65s ease, transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
 .achievement-image-card.visible:hover { transform: translateY(-4px); border-color: #ff845d66; box-shadow: 0 14px 32px #ff845d12; }
 .achievement-image-card:focus-visible, .achievement-close:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
-.achievement-image-frame { display: grid; place-items: center; background: #0a0b0b; border-bottom: 1px solid var(--line); overflow: hidden; }
-.achievement-badge .achievement-image-frame { height: clamp(150px, 21vw, 245px); padding: 14px; }
-.achievement-image-frame img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
-.achievement-badge .achievement-image-frame img { width: 100%; height: 100%; }
+.achievement-image-frame { display: block; position: relative; flex: 0 0 auto; background: #0a0b0b; border-bottom: 1px solid var(--line); overflow: hidden; }
+.achievement-badge .achievement-image-frame { height: clamp(150px, 21vw, 245px); }
+.achievement-image-frame img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; padding: 14px; object-fit: contain; }
+.achievement-badge .achievement-image-frame img { object-fit: scale-down; }
 .achievement-card-caption { display: flex; flex-direction: column; padding: 15px 38px 15px 16px; }
 .achievement-card-caption strong { font-size: 15px; line-height: 1.4; }
 .achievement-card-caption small { margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .achievement-card-arrow { position: absolute; right: 15px; bottom: 16px; color: var(--orange); }
-.achievement-activity .achievement-image-frame { min-height: 150px; height: clamp(150px, 22vw, 260px); padding: 10px; background: #111317; }
-.achievement-activity .achievement-image-frame img { width: 100%; height: 100%; }
+.achievement-activity .achievement-image-frame { height: clamp(150px, 22vw, 260px); background: #111317; }
+.achievement-activity .achievement-image-frame img { padding: 10px; }
 .achievement-dialog { width: min(1050px, calc(100% - 28px)); max-height: calc(100dvh - 28px); padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); box-shadow: 0 24px 90px #000a; }
 .achievement-dialog::backdrop { background: #000b; backdrop-filter: blur(5px); }
 .achievement-dialog-content { padding: 20px; }
@@ -35,4 +35,4 @@
 .achievement-dialog-content > img.achievement-dialog-badge { width: min(100%, 520px); margin-inline: auto; }
 .achievement-close { flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel-2); color: var(--text); font-size: 22px; cursor: pointer; }
 @media (max-width: 950px) { .achievement-badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .achievement-stats, .achievement-activity-grid { grid-template-columns: 1fr; } .achievement-stat { padding: 15px; } .achievement-subheading { align-items: flex-start; flex-direction: column; margin-top: 30px; } .achievement-badge-grid { gap: 10px; } .achievement-badge .achievement-image-frame { height: 120px; padding: 8px; } .achievement-card-caption { padding: 10px 23px 10px 10px; } .achievement-card-caption strong { font-size: 12px; } .achievement-card-arrow { right: 9px; bottom: 10px; } .achievement-dialog-content { padding: 12px; } }
+@media (max-width: 600px) { .achievement-stats, .achievement-activity-grid { grid-template-columns: 1fr; } .achievement-stat { padding: 15px; } .achievement-subheading { align-items: flex-start; flex-direction: column; margin-top: 30px; } .achievement-badge-grid { gap: 10px; } .achievement-badge .achievement-image-frame { height: 120px; } .achievement-badge .achievement-image-frame img { padding: 8px; } .achievement-card-caption { padding: 10px 23px 10px 10px; } .achievement-card-caption strong { font-size: 12px; } .achievement-card-arrow { right: 9px; bottom: 10px; } .achievement-dialog-content { padding: 12px; } }
