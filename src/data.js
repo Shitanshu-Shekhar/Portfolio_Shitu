@@ -8,6 +8,8 @@ export const profile = {
   leetcode: 'https://leetcode.com/u/Shitanshu_1234/',
 };
 
+export const opportunityEmail = `mailto:${profile.email}?subject=Opportunity%20for%20Shitanshu%20Shekhar&body=Hello%20Shitanshu%2C%0A%0AI%20would%20like%20to%20discuss%20an%20opportunity%20with%20you.`;
+
 export const navItems = [
   ['Home', 'home'],
   ['About', 'about'],

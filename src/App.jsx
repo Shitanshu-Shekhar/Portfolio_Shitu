@@ -4,7 +4,7 @@ import ProjectDialog from './components/ProjectDialog.jsx';
 import ProjectPreview from './components/ProjectPreview.jsx';
 import Certifications from './components/Certifications.jsx';
 import CodingAchievements from './components/CodingAchievements.jsx';
-import { certifications, education, navItems, profile, projects, skills } from './data.js';
+import { certifications, education, navItems, opportunityEmail, profile, projects, skills } from './data.js';
 
 const roles = ['Java developer', 'MERN stack developer', 'problem solver'];
 
@@ -14,6 +14,15 @@ function Logo({ compact = false }) {
 
 function Arrow({ diagonal = false }) {
   return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '↘'}</span>;
+}
+
+function SocialIcon({ name }) {
+  const paths = {
+    GitHub: 'M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.07c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.69 1.14 1.69 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.14-3-.11-.28-.49-1.42.11-2.95 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.67.11 2.95.71.78 1.14 1.78 1.14 3 0 4.29-2.61 5.24-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z',
+    LinkedIn: 'M5.3 8.5h3.1V19H5.3V8.5Zm1.55-5.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10.7 8.5h3v1.44h.04a3.3 3.3 0 0 1 2.96-1.63c3.17 0 3.75 2.08 3.75 4.78V19h-3.1v-5.24c0-1.25-.02-2.86-1.74-2.86-1.75 0-2.02 1.36-2.02 2.77V19H10.7V8.5Z',
+    LeetCode: 'm14.8 3.2-7 6.8a3.1 3.1 0 0 0 0 4.4l3.8 3.7a3.1 3.1 0 0 0 4.3 0l2.4-2.3 1.5 1.5-2.4 2.3a5.3 5.3 0 0 1-7.4 0l-3.8-3.7a5.3 5.3 0 0 1 0-7.5l7.1-6.8 1.5 1.6ZM11 11h9v2.2h-9V11Z',
+  };
+  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d={paths[name]} /></svg>;
 }
 
 function Header({ activeSection }) {
@@ -35,7 +44,7 @@ function Header({ activeSection }) {
       <nav id="primary-nav" className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
         {navItems.map(([label, id]) => <a key={id} className={activeSection === id ? 'active' : ''} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
       </nav>
-      <a className="header-cta" href={`mailto:${profile.email}`}>Let’s talk <Arrow diagonal /></a>
+      <a className="header-cta" href={opportunityEmail}>Hire Me <Arrow diagonal /></a>
     </header>
   );
 }
@@ -45,7 +54,7 @@ function ProfilePortrait() {
     <figure className="hero-art">
       <div className="portrait-orbit orbit-one" /><div className="portrait-orbit orbit-two" />
       <div className="portrait-backdrop" />
-      <img className="profile-photo" src="/assets/profile.jpg" alt="Shitanshu Shekhar at Chandigarh University" fetchPriority="high" />
+      <img className="profile-photo" src="/assets/profile-optimized.jpg" alt="Shitanshu Shekhar at Chandigarh University" width="1000" height="1200" fetchPriority="high" />
       <figcaption className="portrait-caption"><span className="availability-dot" /> OPEN TO INTERNSHIPS</figcaption>
       <span className="portrait-tag portrait-tag-code">&lt; build / learn / repeat &gt;</span>
     </figure>
@@ -61,8 +70,8 @@ function Hero({ roleIndex }) {
         <p className="hero-title-accent">Aspiring Software Engineer</p>
         <p className="hero-role"><span key={roles[roleIndex]} className="role-swap">{roles[roleIndex]}</span> <i>·</i> DSA enthusiast</p>
         <p className="hero-intro">I build thoughtful full-stack applications and love turning hard problems into useful software. Currently studying Computer Science Engineering at Chandigarh University and looking for an opportunity to grow as an engineer.</p>
-        <div className="hero-actions"><a className="button button-primary" href={`mailto:${profile.email}`}>Hire me <Arrow diagonal /></a><a className="button button-outline" href="/assets/Shitanshu_Shekhar_Resume.pdf" download="Shitanshu_Shekhar_Resume.pdf">Download resume <span className="download-icon">↓</span></a></div>
-        <div className="hero-socials"><a href={profile.github} target="_blank" rel="noreferrer">GitHub ↗</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a><a href={profile.leetcode} target="_blank" rel="noreferrer">LeetCode ↗</a></div>
+        <div className="hero-actions"><a className="button button-primary" href={opportunityEmail}>Hire Me <Arrow diagonal /></a><a className="button button-outline" href="/assets/Shitanshu_Shekhar_Resume.pdf" download="Shitanshu_Shekhar_Resume.pdf">Download resume <span className="download-icon">↓</span></a></div>
+        <div className="hero-socials" aria-label="Social profiles">{[['GitHub', profile.github], ['LinkedIn', profile.linkedin], ['LeetCode', profile.leetcode]].map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} data-tooltip={name}><SocialIcon name={name} /></a>)}</div>
         <div className="hero-metrics"><div><b>600<span>+</span></b><small>PROBLEMS SOLVED</small></div><div><b>{String(projects.length).padStart(2, '0')}</b><small>LIVE PROJECTS</small></div><div><b>8.32</b><small>CGPA</small></div></div>
       </div>
       <ProfilePortrait />
@@ -170,7 +179,7 @@ function Profiles() {
 function Contact() {
   return (
     <section id="contact" className="contact section-wrap section-pad">
-      <div className="contact-copy reveal"><p className="eyebrow">08 / HAVE A GOOD ONE IN MIND?</p><h2>Let’s make<br />something <span>matter.</span></h2><p>I’m open to software engineering internships and thoughtful collaborations. Tell me what you’re working on.</p><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <Arrow diagonal /></a><a className="contact-phone" href="tel:+918210925990">{profile.phone}</a><span className="contact-place"><i /> ARA, BIHAR, INDIA</span></div>
+      <div className="contact-copy reveal"><p className="eyebrow">08 / HAVE A GOOD ONE IN MIND?</p><h2>Let’s make<br />something <span>matter.</span></h2><p>I’m open to software engineering internships and thoughtful collaborations. Tell me what you’re working on.</p><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <Arrow diagonal /></a><a className="contact-phone" href={opportunityEmail}>Email me about an opportunity <Arrow diagonal /></a><a className="contact-phone" href="tel:+918210925990">{profile.phone}</a><span className="contact-place"><i /> ARA, BIHAR, INDIA</span></div>
       <ContactForm />
     </section>
   );
