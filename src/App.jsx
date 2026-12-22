@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import ContactForm from './components/ContactForm.jsx';
 import ProjectDialog from './components/ProjectDialog.jsx';
 import ProjectPreview from './components/ProjectPreview.jsx';
-import { certifications, education, navItems, profile, projects, skills } from './data.js';
+import Certifications from './components/Certifications.jsx';
+import { additionalCertifications, certifications, education, navItems, profile, projects, skills } from './data.js';
 
 const roles = ['Java developer', 'MERN stack developer', 'problem solver'];
 
@@ -65,7 +66,7 @@ function Hero({ roleIndex }) {
       </div>
       <ProfilePortrait />
       <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
-      <span className="hero-index">01 — 06</span>
+      <span className="hero-index">01 — 07</span>
     </section>
   );
 }
@@ -150,7 +151,7 @@ function Journey() {
     <section id="journey" className="journey section-wrap section-pad">
       <SectionTitle number="04" label="THE FOUNDATION" title="Always" accent="learning." />
       <div className="journey-content reveal"><div className="education-list">{education.map((item) => <article className="education-item" key={item.title}><div className="education-date">{item.date}{item.current ? <span>IN PROGRESS</span> : null}</div><div><h3>{item.title}</h3><p>{item.institution} <i>·</i> <b>{item.result}</b></p></div></article>)}</div>
-        <div className="cert-list"><p className="eyebrow">CERTIFICATIONS</p>{certifications.map((cert, index) => <article className="cert-item" key={cert.title}><span className="cert-number">0{index + 1}</span><div><h4>{cert.title}</h4><p>{cert.issuer}</p></div><span className="cert-spark">✳</span></article>)}</div>
+        <div className="cert-list"><p className="eyebrow">CERTIFICATIONS</p><a className="gallery-link" href="#certifications">Explore {certifications.length} certificate images <Arrow diagonal /></a></div>
       </div>
     </section>
   );
@@ -162,13 +163,13 @@ function Profiles() {
     { icon: '⌘', title: 'GitHub', note: 'Projects & code', url: profile.github },
     { icon: 'in', title: 'LinkedIn', note: 'Let’s connect', url: profile.linkedin },
   ];
-  return <section className="profiles section-wrap section-pad"><div className="profile-copy reveal"><p className="eyebrow">05 / OUTSIDE THE EDITOR</p><h2>Find me<br /><span>around.</span></h2><p>Learning in public, one problem and one project at a time.</p></div><div className="profile-links reveal">{links.map((link) => <a href={link.url} target="_blank" rel="noreferrer" key={link.title}><span className="profile-icon">{link.icon}</span><span className="profile-label"><b>{link.title}</b><small>{link.note}</small></span><span className="profile-arrow">↗</span></a>)}</div></section>;
+  return <section className="profiles section-wrap section-pad"><div className="profile-copy reveal"><p className="eyebrow">06 / OUTSIDE THE EDITOR</p><h2>Find me<br /><span>around.</span></h2><p>Learning in public, one problem and one project at a time.</p></div><div className="profile-links reveal">{links.map((link) => <a href={link.url} target="_blank" rel="noreferrer" key={link.title}><span className="profile-icon">{link.icon}</span><span className="profile-label"><b>{link.title}</b><small>{link.note}</small></span><span className="profile-arrow">↗</span></a>)}</div></section>;
 }
 
 function Contact() {
   return (
     <section id="contact" className="contact section-wrap section-pad">
-      <div className="contact-copy reveal"><p className="eyebrow">06 / HAVE A GOOD ONE IN MIND?</p><h2>Let’s make<br />something <span>matter.</span></h2><p>I’m open to software engineering internships and thoughtful collaborations. Tell me what you’re working on.</p><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <Arrow diagonal /></a><a className="contact-phone" href="tel:+918210925990">{profile.phone}</a><span className="contact-place"><i /> ARA, BIHAR, INDIA</span></div>
+      <div className="contact-copy reveal"><p className="eyebrow">07 / HAVE A GOOD ONE IN MIND?</p><h2>Let’s make<br />something <span>matter.</span></h2><p>I’m open to software engineering internships and thoughtful collaborations. Tell me what you’re working on.</p><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <Arrow diagonal /></a><a className="contact-phone" href="tel:+918210925990">{profile.phone}</a><span className="contact-place"><i /> ARA, BIHAR, INDIA</span></div>
       <ContactForm />
     </section>
   );
@@ -241,6 +242,7 @@ export default function App() {
         <Skills />
         <Projects onOpen={setSelectedProject} />
         <Journey />
+        <Certifications items={certifications} additional={additionalCertifications} />
         <Profiles />
         <Contact />
       </main>
