@@ -25,7 +25,8 @@ function SocialIcon({ name }) {
     LinkedIn: 'M5.3 8.5h3.1V19H5.3V8.5Zm1.55-5.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10.7 8.5h3v1.44h.04a3.3 3.3 0 0 1 2.96-1.63c3.17 0 3.75 2.08 3.75 4.78V19h-3.1v-5.24c0-1.25-.02-2.86-1.74-2.86-1.75 0-2.02 1.36-2.02 2.77V19H10.7V8.5Z',
     LeetCode: 'm14.8 3.2-7 6.8a3.1 3.1 0 0 0 0 4.4l3.8 3.7a3.1 3.1 0 0 0 4.3 0l2.4-2.3 1.5 1.5-2.4 2.3a5.3 5.3 0 0 1-7.4 0l-3.8-3.7a5.3 5.3 0 0 1 0-7.5l7.1-6.8 1.5 1.6ZM11 11h9v2.2h-9V11Z',
   };
-  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d={paths[name]} /></svg>;
+  const colors = { GitHub: '#b9a2ff', LinkedIn: '#4da5ed', LeetCode: '#ffb428' };
+  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill={colors[name] || 'currentColor'} d={paths[name]} />{name === 'LeetCode' && <path fill="#ff7900" d="M11 11h9v2.2h-9z" />}</svg>;
 }
 
 function Header({ activeSection, onHire }) {
@@ -140,11 +141,11 @@ function Skills() {
 
 function ProjectCard({ project, onOpen }) {
   return (
-    <article className={`project-card project-${project.id} reveal`}>
+    <article id={`project-${project.id}`} className={`project-card project-${project.id} reveal`}>
       <div className="project-preview-wrap"><ProjectPreview projectId={project.id} /><span className="preview-orb" /></div>
-      <div className="project-info"><div className="project-meta"><span>{project.number} / {project.category}</span><span>2026</span></div><h3>{project.title}</h3><p>{project.description}</p>
-        <div className="tag-list">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div>
-        <div className="project-actions"><a className="text-link" href={project.url} target="_blank" rel="noreferrer">Visit live project <Arrow diagonal /></a><button className="details-link" type="button" onClick={() => onOpen(project)}>Explore details <span>＋</span></button></div>
+      <div className="project-info"><div className="project-meta"><span>{project.number} / {project.category}</span><span>{project.label || '2026'}</span></div><h3>{project.title}</h3>{project.tagline && <p className="project-tagline">{project.tagline}</p>}<p>{project.description}</p>
+        <div className="tag-list">{(project.cardStack || project.stack).map((tech) => <span key={tech}>{tech}</span>)}</div>
+        <div className="project-actions"><a className="text-link" href={project.url} target="_blank" rel="noreferrer">Visit live project <Arrow diagonal /></a>{project.repository && <a className="text-link" href={project.repository} target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>}<button className="details-link" type="button" onClick={() => onOpen(project)}>Explore details <span>＋</span></button></div>
       </div>
     </article>
   );
@@ -172,9 +173,9 @@ function Journey() {
 
 function Profiles() {
   const links = [
-    { icon: '⌁', title: 'LeetCode', note: '600+ problems solved', url: profile.leetcode },
-    { icon: '⌘', title: 'GitHub', note: 'Projects & code', url: profile.github },
-    { icon: 'in', title: 'LinkedIn', note: 'Let’s connect', url: profile.linkedin },
+    { icon: <SocialIcon name="LeetCode" />, title: 'LeetCode', note: '600+ problems solved', url: profile.leetcode },
+    { icon: <SocialIcon name="GitHub" />, title: 'GitHub', note: 'Projects & code', url: profile.github },
+    { icon: <SocialIcon name="LinkedIn" />, title: 'LinkedIn', note: 'Let’s connect', url: profile.linkedin },
     { icon: <SocialIcon name="Codeforces" />, title: 'Codeforces', note: 'Competitive programming', url: profile.codeforces },
     { icon: <SocialIcon name="GeeksforGeeks" />, title: 'GeeksforGeeks', note: 'Coding practice', url: profile.geeksforgeeks },
   ];

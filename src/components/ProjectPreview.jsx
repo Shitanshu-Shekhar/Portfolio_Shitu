@@ -50,5 +50,6 @@ export default function ProjectPreview({ projectId }) {
   if (projectId === 'cinema') return <CinemaPreview />;
   if (projectId === 'code2hire') return <CodePreview />;
   if (projectId === 'hirewave') return <HireWavePreview />;
+  if (projectId === 'filmophile') return <div className="preview preview-filmophile"><img src="/assets/filmophile-preview.jpg" alt="FILMOPHILE movie discovery homepage" loading="lazy" decoding="async" /></div>;
   return <MeshPreview />;
 }

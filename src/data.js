@@ -75,6 +75,21 @@ export const projects = [
     features: ['Role-based Applicant, Recruiter, and Admin workflows', 'JWT authentication and protected REST API routes', 'Job posting, filtered search, applications, and status tracking', 'Validated resume uploads stored in MongoDB GridFS', 'Recruiters can access applicants for their own jobs', 'Admin dashboard for platform metrics, users, jobs, and applications'],
     url: 'https://recruitment-management-client-ao01.onrender.com/',
   },
+  {
+    id: 'filmophile',
+    number: '05',
+    category: 'AI-POWERED DISCOVERY PLATFORM',
+    title: 'FILMOPHILE',
+    label: 'SOLO PROJECT',
+    tagline: 'Where Every Mood Finds Its Movie.',
+    role: 'Full-Stack Developer & AI Engineer (Solo Project)',
+    description: 'A full-stack AI-powered movie and web series discovery platform with mood-based Gemini recommendations, Indian OTT availability tracking, and a rights-verified free YouTube movie catalog.',
+    cardStack: ['React 18', 'Vite 6', 'Tailwind CSS 3', 'Node.js', 'Express 4', 'MongoDB Atlas', 'Gemini API', 'TMDB'],
+    stack: ['React 18', 'Vite 6', 'Tailwind CSS 3', 'React Router DOM 7', 'Framer Motion', 'Recharts', 'Node.js', 'Express 4', 'MongoDB Atlas', 'Mongoose', 'JWT', 'bcrypt', 'Zod', 'Google Gemini API', 'TMDB', 'YouTube Data API v3', 'OMDb', 'Vercel', 'Node.js Test Runner'],
+    features: ['AI-powered mood-based movie recommendations', 'Bollywood and Hollywood movie discovery', 'Indian OTT availability tracking', 'Movie and web series discovery', 'Rights-verified free YouTube movie catalog', 'Official YouTube IFrame Player integration'],
+    url: 'https://filmophile-ivory.vercel.app',
+    repository: 'https://github.com/Shitanshu-Shekhar/FILMOPHILE',
+  },
 ];
 
 export const education = [
