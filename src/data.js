@@ -6,7 +6,11 @@ export const profile = {
   github: 'https://github.com/Shitanshu-Shekhar',
   linkedin: 'https://www.linkedin.com/in/shitanshu-shekhar-52a170333/',
   leetcode: 'https://leetcode.com/u/Shitanshu_1234/',
+  codeforces: 'https://codeforces.com/profile/Shitanshu_Shekhar',
+  geeksforgeeks: 'https://www.geeksforgeeks.org/profile/shitanshu1234',
 };
+
+export const resumeUrl = '/assets/Shitanshu_Shekhar_Resume.pdf';
 
 export const opportunityEmail = `mailto:${profile.email}?subject=Opportunity%20for%20Shitanshu%20Shekhar&body=Hello%20Shitanshu%2C%0A%0AI%20would%20like%20to%20discuss%20an%20opportunity%20with%20you.`;
 
@@ -80,6 +84,7 @@ export const education = [
 ];
 
 export const certifications = [
+  { title: 'Object-Oriented Python: Inheritance and Encapsulation', issuer: 'Codio · Coursera', date: 'Feb 1, 2025', image: '/assets/certificates/codio-python-inheritance.png' },
   { title: 'Introduction to Machine Learning', issuer: 'NPTEL · IIT Madras · SWAYAM', date: 'Course term · Jan–Apr 2026', image: '/assets/certificates/nptel-machine-learning.jpg' },
   { title: 'Practice Java', issuer: 'CodeChef', date: 'Aug 18, 2026', image: '/assets/certificates/codechef-practice-java.jpeg' },
   { title: 'GenAI Powered Data Analytics Job Simulation', issuer: 'Tata · Forage', date: 'Jun 25, 2026', image: '/assets/certificates/forage-genai-analytics.jpeg' },

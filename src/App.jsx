@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import ContactForm from './components/ContactForm.jsx';
+import HiringDialog from './components/HiringDialog.jsx';
 import ProjectDialog from './components/ProjectDialog.jsx';
 import ProjectPreview from './components/ProjectPreview.jsx';
 import Certifications from './components/Certifications.jsx';
 import CodingAchievements from './components/CodingAchievements.jsx';
-import { certifications, education, navItems, opportunityEmail, profile, projects, skills } from './data.js';
+import { certifications, education, navItems, opportunityEmail, profile, projects, resumeUrl, skills } from './data.js';
 
 const roles = ['Java developer', 'MERN stack developer', 'problem solver'];
 
@@ -17,6 +18,8 @@ function Arrow({ diagonal = false }) {
 }
 
 function SocialIcon({ name }) {
+  if (name === 'Codeforces') return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="11" width="5" height="10" rx="1" fill="#f6c34a" /><rect x="9.5" y="5" width="5" height="16" rx="1" fill="#619cdd" /><rect x="16" y="8" width="5" height="13" rx="1" fill="#ed6868" /></svg>;
+  if (name === 'GeeksforGeeks') return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.8 7.4C8.3 3.5 2 6.7 2 12s6.3 8.5 9.8 4.6M12.2 7.4C15.7 3.5 22 6.7 22 12s-6.3 8.5-9.8 4.6M9 9.5H6.5a2.5 2.5 0 0 0 0 5H9v-3H7.5m7.5-2h2.5a2.5 2.5 0 0 1 0 5H15v-3h1.5" fill="none" stroke="#69b98a" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   const paths = {
     GitHub: 'M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.07c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.69 1.14 1.69 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.14-3-.11-.28-.49-1.42.11-2.95 0 0 .93-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.67.11 2.95.71.78 1.14 1.78 1.14 3 0 4.29-2.61 5.24-5.1 5.52.4.35.75 1.02.75 2.06V22c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z',
     LinkedIn: 'M5.3 8.5h3.1V19H5.3V8.5Zm1.55-5.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM10.7 8.5h3v1.44h.04a3.3 3.3 0 0 1 2.96-1.63c3.17 0 3.75 2.08 3.75 4.78V19h-3.1v-5.24c0-1.25-.02-2.86-1.74-2.86-1.75 0-2.02 1.36-2.02 2.77V19H10.7V8.5Z',
@@ -25,7 +28,7 @@ function SocialIcon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d={paths[name]} /></svg>;
 }
 
-function Header({ activeSection }) {
+function Header({ activeSection, onHire }) {
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     function closeOnEscape(event) {
@@ -44,7 +47,7 @@ function Header({ activeSection }) {
       <nav id="primary-nav" className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
         {navItems.map(([label, id]) => <a key={id} className={activeSection === id ? 'active' : ''} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
       </nav>
-      <a className="header-cta" href={opportunityEmail}>Hire Me <Arrow diagonal /></a>
+      <button className="header-cta" type="button" onClick={onHire}>Hire Me <Arrow diagonal /></button>
     </header>
   );
 }
@@ -61,7 +64,7 @@ function ProfilePortrait() {
   );
 }
 
-function Hero({ roleIndex }) {
+function Hero({ roleIndex, onHire }) {
   return (
     <section id="home" className="hero section-wrap">
       <div className="hero-copy">
@@ -70,8 +73,8 @@ function Hero({ roleIndex }) {
         <p className="hero-title-accent">Aspiring Software Engineer</p>
         <p className="hero-role"><span key={roles[roleIndex]} className="role-swap">{roles[roleIndex]}</span> <i>·</i> DSA enthusiast</p>
         <p className="hero-intro">I build thoughtful full-stack applications and love turning hard problems into useful software. Currently studying Computer Science Engineering at Chandigarh University and looking for an opportunity to grow as an engineer.</p>
-        <div className="hero-actions"><a className="button button-primary" href={opportunityEmail}>Hire Me <Arrow diagonal /></a><a className="button button-outline" href="/assets/Shitanshu_Shekhar_Resume.pdf" download="Shitanshu_Shekhar_Resume.pdf">Download resume <span className="download-icon">↓</span></a></div>
-        <div className="hero-socials" aria-label="Social profiles">{[['GitHub', profile.github], ['LinkedIn', profile.linkedin], ['LeetCode', profile.leetcode]].map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} data-tooltip={name}><SocialIcon name={name} /></a>)}</div>
+        <div className="hero-actions"><button className="button button-primary" type="button" onClick={onHire}>Hire Me <Arrow diagonal /></button><a className="button button-outline" href={resumeUrl} download="Shitanshu_Shekhar_Resume.pdf">Download resume <span className="download-icon">↓</span></a><a className="button button-outline" href={resumeUrl} target="_blank" rel="noopener noreferrer">View resume <Arrow diagonal /></a></div>
+        <div className="hero-socials" aria-label="Social profiles">{[['GitHub', profile.github], ['LinkedIn', profile.linkedin], ['LeetCode', profile.leetcode], ['Codeforces', profile.codeforces], ['GeeksforGeeks', profile.geeksforgeeks]].map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name} data-tooltip={name}><SocialIcon name={name} /></a>)}</div>
         <div className="hero-metrics"><div><b>600<span>+</span></b><small>PROBLEMS SOLVED</small></div><div><b>{String(projects.length).padStart(2, '0')}</b><small>LIVE PROJECTS</small></div><div><b>8.32</b><small>CGPA</small></div></div>
       </div>
       <ProfilePortrait />
@@ -172,6 +175,8 @@ function Profiles() {
     { icon: '⌁', title: 'LeetCode', note: '600+ problems solved', url: profile.leetcode },
     { icon: '⌘', title: 'GitHub', note: 'Projects & code', url: profile.github },
     { icon: 'in', title: 'LinkedIn', note: 'Let’s connect', url: profile.linkedin },
+    { icon: <SocialIcon name="Codeforces" />, title: 'Codeforces', note: 'Competitive programming', url: profile.codeforces },
+    { icon: <SocialIcon name="GeeksforGeeks" />, title: 'GeeksforGeeks', note: 'Coding practice', url: profile.geeksforgeeks },
   ];
   return <section className="profiles section-wrap section-pad"><div className="profile-copy reveal"><p className="eyebrow">07 / OUTSIDE THE EDITOR</p><h2>Find me<br /><span>around.</span></h2><p>Learning in public, one problem and one project at a time.</p></div><div className="profile-links reveal">{links.map((link) => <a href={link.url} target="_blank" rel="noreferrer" key={link.title}><span className="profile-icon">{link.icon}</span><span className="profile-label"><b>{link.title}</b><small>{link.note}</small></span><span className="profile-arrow">↗</span></a>)}</div></section>;
 }
@@ -240,14 +245,15 @@ function usePortfolioEffects() {
 export default function App() {
   const { activeSection, roleIndex, progressRef } = usePortfolioEffects();
   const [selectedProject, setSelectedProject] = useState(null);
+  const [hiringOpen, setHiringOpen] = useState(false);
   const year = new Date().getFullYear();
 
   return (
     <>
       <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
-      <Header activeSection={activeSection} />
+      <Header activeSection={activeSection} onHire={() => setHiringOpen(true)} />
       <main>
-        <Hero roleIndex={roleIndex} />
+        <Hero roleIndex={roleIndex} onHire={() => setHiringOpen(true)} />
         <About />
         <Skills />
         <Projects onOpen={setSelectedProject} />
@@ -259,6 +265,7 @@ export default function App() {
       </main>
       <footer className="site-footer section-wrap"><Logo compact /><span>Designed &amp; built by Shitanshu Shekhar</span><span>© {year} · Made with curiosity</span><a href="#home" aria-label="Back to top">Back to top ↑</a></footer>
       <ProjectDialog project={selectedProject} onClose={() => setSelectedProject(null)} />
+      {hiringOpen && <HiringDialog onClose={() => setHiringOpen(false)} />}
     </>
   );
 }

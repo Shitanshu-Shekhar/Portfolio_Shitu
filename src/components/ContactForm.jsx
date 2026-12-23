@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
+import { sendPortfolioEmail } from '../email.js';
 
 const emptyMessage = { kind: 'idle', text: '' };
 
@@ -18,17 +18,12 @@ export default function ContactForm() {
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form).entries());
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error('Email delivery is not configured yet. Please use the direct email link.');
-      }
-      await emailjs.send(serviceId, templateId, {
+      await sendPortfolioEmail(templateId, {
         name: fields.name.trim(),
         email: fields.email.trim(),
         message: fields.message.trim(),
-      }, { publicKey });
+      });
       setStatus({ kind: 'success', text: "Message sent successfully! Thank you for contacting me. I'll get back to you soon." });
       form.reset();
     } catch (error) {
