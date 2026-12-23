@@ -1,46 +1,68 @@
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { Resend } from 'resend';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
-export default async function handler(request, response) {
-  if (request.method !== 'POST') {
-    response.setHeader('Allow', 'POST');
-    return response.status(405).json({ error: 'Use POST to send a message.' });
-  }
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const { name, email, message } = request.body || {};
-  const safeName = typeof name === 'string' ? name.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim() : '';
-  const safeEmail = typeof email === 'string' ? email.trim() : '';
-  const safeMessage = typeof message === 'string' ? message.trim() : '';
+function emailTemplate({ name, email, message, date }) {
+  const row = (label, value) => h('p', { style: { margin: '0 0 16px', lineHeight: '1.6' } },
+    h('strong', null, label), h('br'), value);
 
-  if (safeName.length < 2 || safeName.length > 80 || !EMAIL_PATTERN.test(safeEmail) || safeEmail.length > 254 || safeMessage.length < 10 || safeMessage.length > 3000) {
-    return response.status(400).json({ error: 'Check the name, email, and message fields, then try again.' });
-  }
-
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL || 'shekharshitanshu8@gmail.com';
-  if (!apiKey || !from) {
-    return response.status(503).json({ error: 'Email delivery is not configured yet. Please use the direct email link.' });
-  }
-
-  try {
-    const result = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: safeEmail,
-        subject: `Portfolio message from ${safeName}`,
-        text: `From: ${safeName}\nReply to: ${safeEmail}\n\n${safeMessage}`,
-      }),
-      signal: AbortSignal.timeout(10000),
-    });
-
-    if (!result.ok) {
-      return response.status(502).json({ error: 'The email service could not accept the message. Please email me directly.' });
-    }
-    return response.status(200).json({ ok: true });
-  } catch {
-    return response.status(502).json({ error: 'The email service is temporarily unavailable. Please email me directly.' });
-  }
+  return '<!doctype html>' + renderToStaticMarkup(
+    h('html', null, h('body', { style: { margin: 0, backgroundColor: '#f3f4f6', fontFamily: 'Arial, sans-serif', color: '#20232a' } },
+      h('div', { style: { maxWidth: '600px', margin: '24px auto', padding: '28px', backgroundColor: '#ffffff', borderRadius: '8px' } },
+        h('p', { style: { color: '#b14e32', fontSize: '12px', fontWeight: 'bold', letterSpacing: '1px' } }, 'PORTFOLIO CONTACT'),
+        h('h1', { style: { fontSize: '24px', margin: '0 0 24px' } }, 'New contact message'),
+        row('Visitor name', name),
+        row('Visitor email', email),
+        row('Submitted', date),
+        h('strong', null, 'Message'),
+        h('p', { style: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', lineHeight: '1.6' } }, message),
+      ),
+    )),
+  );
 }
+
+export function createContactHandler({ env = process.env, createClient = (key) => new Resend(key), now = () => new Date() } = {}) {
+  return async function handler(request, response) {
+    if (request.method !== 'POST') {
+      response.setHeader('Allow', 'POST');
+      return response.status(405).json({ error: 'Please submit the contact form using POST.' });
+    }
+
+    const { name, email, message } = request.body || {};
+    const visitorName = typeof name === 'string' ? name.trim() : '';
+    const visitorEmail = typeof email === 'string' ? email.trim() : '';
+    const visitorMessage = typeof message === 'string' ? message.trim() : '';
+    if (visitorName.length < 2 || visitorName.length > 80 || visitorEmail.length > 254 ||
+        !emailPattern.test(visitorEmail) || visitorMessage.length < 10 || visitorMessage.length > 3000) {
+      return response.status(400).json({ error: 'Enter a name, a valid email address, and a message of 10–3000 characters.' });
+    }
+
+    const { RESEND_API_KEY, FROM_EMAIL, CONTACT_EMAIL } = env;
+    if (!RESEND_API_KEY || !FROM_EMAIL || !CONTACT_EMAIL) {
+      return response.status(503).json({ error: 'Email is currently unavailable. Please try again later or use the direct email link.' });
+    }
+
+    const date = now().toISOString();
+    const details = { name: visitorName, email: visitorEmail, message: visitorMessage, date };
+    try {
+      const { data, error } = await createClient(RESEND_API_KEY).emails.send({
+        from: FROM_EMAIL,
+        to: [CONTACT_EMAIL],
+        replyTo: visitorEmail,
+        subject: `New Portfolio Contact Message - ${visitorName}`,
+        html: emailTemplate(details),
+        text: `Visitor name: ${visitorName}\nVisitor email: ${visitorEmail}\nSubmitted: ${date}\n\nMessage:\n${visitorMessage}`,
+      });
+      if (error || !data?.id) {
+        return response.status(502).json({ error: 'The email service could not accept your message. Please try again.' });
+      }
+      return response.status(200).json({ ok: true });
+    } catch {
+      return response.status(502).json({ error: 'The email service is temporarily unavailable. Please try again.' });
+    }
+  };
+}
+
+export default createContactHandler();

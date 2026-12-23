@@ -1,8 +1,6 @@
 # Portfolio_Shitu
 
-React portfolio for Shitanshu Shekhar, built with Vite and deployed as a static frontend on Vercel.
-
-The hero uses the supplied profile photo and links directly to the supplied resume PDF in `public/assets/`.
+Shitanshu Shekhar’s React portfolio, built with Vite and deployed on Vercel.
 
 ## Local development
 
@@ -11,14 +9,24 @@ npm install
 npm run dev
 ```
 
-Create a production build with `npm run build` and preview it with `npm run preview`.
+Vite serves the contact endpoint locally through its development middleware. Run `npm test` for the contact-handler tests and `npm run build` for the production build.
 
-## Contact form
+## Resend contact delivery
 
-The form posts to the Vercel function in `api/contact.js`. Configure these project environment variables in Vercel to enable email delivery:
+The form submits to the Vercel Node.js function at `api/contact.js`. The function sends through the Resend SDK and sets Reply-To to the visitor’s email. The form reports success after Resend accepts the message. Inbox delivery can be checked in the Resend dashboard.
 
-- `RESEND_API_KEY`
-- `CONTACT_FROM_EMAIL` (a sender address verified with Resend)
-- `CONTACT_TO_EMAIL` (optional; defaults to the portfolio email address)
+1. Create an account at [Resend](https://resend.com/).
+2. In **Domains**, add a domain or subdomain you own. Add the DNS records shown by Resend at your domain provider, then wait for verification. See [Resend domain documentation](https://resend.com/docs/dashboard/domains/introduction).
+3. In **API Keys**, create a key for sending email.
+4. Open the [portfolio’s Vercel settings](https://vercel.com/shitu/portfolio-shitu/settings/environment-variables), then **Environment Variables**. Add the following values for **Production**. Add them to Preview too if you want email enabled there.
+   - `RESEND_API_KEY` — your Resend API key
+   - `CONTACT_EMAIL` — `shekharshitanshu8@gmail.com`
+   - `FROM_EMAIL` — an address on your verified Resend domain, for example `Portfolio <contact@your-verified-domain>` with your actual domain substituted
+5. Redeploy after saving the variables. Existing deployments do not pick up new values.
+6. Submit a test message from the deployed form and check the Resend dashboard and Gmail inbox.
 
-Until the email provider is configured, the form reports that it could not send and points visitors to the direct email link.
+For local use, copy `.env.example` to `.env.local` and fill in your own values. Keep that file out of Git. Sending locally with real values sends an actual email.
+
+The project’s automated tests use a simulated provider and do not send email. No sender or API key is preconfigured.
+
+See [Resend’s Node.js guide](https://resend.com/docs/send-with-nodejs) and [Vercel environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables).
